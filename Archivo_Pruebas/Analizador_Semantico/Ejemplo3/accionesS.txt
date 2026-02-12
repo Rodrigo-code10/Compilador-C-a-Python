@@ -1,0 +1,7 @@
+S -> T V ; { S.codigo = declarar_variable(T.tipo, V.info) }
+V -> id H { V.info = (id.lexema, H.dimensiones) }
+H -> [ nint ] H { H.dimensiones = [nint.valor] + H1.dimensiones }
+H -> ε { H.dimensiones = [] }
+T -> int { T.tipo = "int" }
+T -> char { T.tipo = "char" }
+T -> float { T.tipo = "float" }

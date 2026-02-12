@@ -1,0 +1,1 @@
+float vector[10];

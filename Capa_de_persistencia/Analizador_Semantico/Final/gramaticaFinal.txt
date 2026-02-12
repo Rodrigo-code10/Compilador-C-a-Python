@@ -1,0 +1,140 @@
+P -> L Y M F
+P -> L Y M
+P -> L M F
+P -> L M
+L -> # include < id . id > L
+L -> ε
+Y -> T N ; Y
+Y -> static T N ; Y
+Y -> extern T N ; Y
+Y -> const T N = W ; Y
+Y -> struct id { C } ; Y
+Y -> ε
+F -> T id ( A ) { C } F
+F -> ε
+A -> Ω
+A -> void
+A -> ε
+Ω -> T id
+Ω -> T id , Ω
+M -> int main ( V ) { C }
+V -> void
+V -> ε
+C -> I C
+C -> ε
+T -> int
+T -> float
+T -> double
+T -> char
+T -> short
+T -> long
+T -> signed int
+T -> unsigned int
+T -> long int
+T -> short int
+I -> T N ;
+I -> id = W ;
+I -> id ++ ;
+I -> ++ id ;
+I -> id -- ;
+I -> -- id ;
+I -> id O W ;
+I -> if ( H ) { C }
+I -> if ( H ) { C } else { C }
+I -> switch ( id ) { K }
+I -> for ( J ; H ; R ) { C }
+I -> for ( J ; H ; R ) I
+I -> while ( H ) { C }
+I -> while ( H ) I
+I -> do { C } while ( H ) ;
+I -> return Z ;
+I -> break ;
+I -> continue ;
+I -> printf ( LiteralCadena ) ;
+I -> printf ( LiteralCadena , E ) ;
+I -> scanf ( LiteralCadena , B ) ;
+B -> & id , B
+B -> & id
+E -> W
+E -> id  
+E -> W , E
+E -> id , E
+N -> X
+N -> X , N
+X -> * id
+X -> * id = W
+X -> * id [ nint ]
+X -> id
+X -> id [ nint ]
+X -> id = W
+X -> id [ nint ] = { G }
+K -> case nint : C K
+K -> case nint : C break ; K
+K -> case LiteralCadena : C K
+K -> case LiteralCadena : C break ; K
+K -> case Literal : C K
+K -> case Literal : C break ; K
+K -> default : C K
+K -> default : C break ; K
+K -> ε
+G -> Π Γ
+Π -> W
+Π -> nint
+Π -> nfloat
+Γ -> , Π Γ
+Γ -> ε
+J -> id = W
+J -> T id = W
+J -> ε
+H -> Λ
+Λ -> Φ OR Λ
+Λ -> Φ
+Φ -> Ψ && Φ
+Φ -> Ψ
+Ψ -> ! Ψ
+Ψ -> Θ
+Θ -> ( Λ )
+Θ -> W O W
+Θ -> id
+Θ -> true
+Θ -> false
+R -> id ++
+R -> ++ id
+R -> id --
+R -> -- id
+R -> id = W
+R -> id O W
+O -> +=
+O -> -=
+O -> *=
+O -> /=
+O -> %=
+O -> =
+O -> ==
+O -> !=
+O -> >=
+O -> <=
+O -> >
+O -> <
+Z -> W
+Z -> true
+Z -> false
+Z -> ε
+W -> W + Δ
+W -> W - Δ
+W -> Δ
+W -> id ( E )
+W -> id ( )
+Δ -> Δ * Σ
+Δ -> Δ / Σ
+Δ -> Δ % Σ
+Δ -> Σ
+Σ -> ( W )
+Σ -> id
+Σ -> nint
+Σ -> nfloat
+Σ -> true
+Σ -> false
+Σ -> LiteralCadena
+Σ -> id ( E )
+Σ -> id ( )

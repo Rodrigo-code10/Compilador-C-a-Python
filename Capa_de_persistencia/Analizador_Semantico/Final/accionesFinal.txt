@@ -1,0 +1,140 @@
+P -> L Y M F { P.trad := L.trad || Y.trad || M.trad || F.trad }
+P -> L Y M { P.trad := L.trad || Y.trad || M.trad }
+P -> L M F { P.trad := L.trad || M.trad || F.trad }
+P -> L M { P.trad := L.trad || M.trad }
+L -> # include < id . id > L { L.trad := L1.trad }
+L -> ε { L.trad := "" }
+Y -> T N ; Y { Y.trad := N.trad || "\n" || Y1.trad }
+Y -> static T N ; Y { Y.trad := N.trad || "\n" || Y1.trad }
+Y -> extern T N ; Y { Y.trad := N.trad || "\n" || Y1.trad }
+Y -> const T N = W ; Y { Y.trad := N.trad || " = " || W.trad || "  # const\n" || Y1.trad }
+Y -> struct id { C } ; Y { Y.trad := "class " || id.valex || ":\n" || C.trad || "\n" || Y1.trad }
+Y -> ε { Y.trad := "" }
+F -> T id ( A ) { C } F { F.trad := "def " || id.valex || "(" || A.trad || "):\n" || C.trad || "\n" || F1.trad }
+F -> ε { F.trad := "" }
+A -> Ω { A.trad := Ω.trad }
+A -> void { A.trad := "" }
+A -> ε { A.trad := "" }
+Ω -> T id { Ω.trad := id.valex }
+Ω -> T id , Ω { Ω.trad := id.valex || ", " || Ω1.trad }
+M -> int main ( V ) { C } { M.trad := "def main():\n" || C.trad || "\nif __name__ == '__main__':\n    main()\n" }
+V -> void { V.trad := "" }
+V -> ε { V.trad := "" }
+C -> I C { C.trad := "    " || I.trad || "\n" || C1.trad }
+C -> ε { C.trad := "" }
+T -> int { T.trad := "" }
+T -> float { T.trad := "" }
+T -> double { T.trad := "" }
+T -> char { T.trad := "" }
+T -> short { T.trad := "" }
+T -> long { T.trad := "" }
+T -> signed int { T.trad := "" }
+T -> unsigned int { T.trad := "" }
+T -> long int { T.trad := "" }
+T -> short int { T.trad := "" }
+I -> T N ; { I.trad := N.trad }
+I -> id = W ; { I.trad := id.valex || " = " || W.trad }
+I -> id ++ ; { I.trad := id.valex || " += 1" }
+I -> ++ id ; { I.trad := id.valex || " += 1" }
+I -> id -- ; { I.trad := id.valex || " -= 1" }
+I -> -- id ; { I.trad := id.valex || " -= 1" }
+I -> id O W ; { I.trad := id.valex || " " || O.trad || " " || W.trad }
+I -> if ( H ) { C } { I.trad := "if " || H.trad || ":\n" || C.trad }
+I -> if ( H ) { C } else { C } { I.trad := "if " || H.trad || ":\n" || C1.trad || "else:\n" || C2.trad }
+I -> switch ( id ) { K } { I.trad := "# switch usando variable: " || id.valex || "\nswitch_var = " || id.valex || "\n" || K.trad }
+I -> for ( J ; H ; R ) { C } { I.trad := J.trad || "\nwhile " || H.trad || ":\n" || C.trad || "    " || R.trad }
+I -> for ( J ; H ; R ) I { I.trad := J.trad || "\nwhile " || H.trad || ":\n    " || I1.trad || "\n    " || R.trad }
+I -> while ( H ) { C } { I.trad := "while " || H.trad || ":\n" || C.trad }
+I -> while ( H ) I { I.trad := "while " || H.trad || ":\n    " || I1.trad }
+I -> do { C } while ( H ) ; { I.trad := "while True:\n" || C.trad || "    if not (" || H.trad || "):\n        break" }
+I -> return Z ; { I.trad := "return " || Z.trad }
+I -> break ; { I.trad := "break" }
+I -> continue ; { I.trad := "continue" }
+I -> printf ( LiteralCadena ) ; { I.trad := "print(" || LiteralCadena.valex || ")" }
+I -> printf ( LiteralCadena , E ) ; { I.trad := "print(" || LiteralCadena.valex || ", " || E.trad || ")" }
+I -> scanf ( LiteralCadena , B ) ; { I.trad := B.trad || " = input().split()" }
+B -> & id { B.trad := id.valex }
+B -> & id , B { B.trad := id.valex || ", " || B1.trad }
+E -> W { E.trad := W.trad }
+E -> id { E.trad := id.valex }
+E -> W , E { E.trad := W.trad || ", " || E1.trad }
+E -> id , E { E.trad := id.valex || ", " || E1.trad }
+N -> X { N.trad := X.trad }
+N -> X , N { N.trad := X.trad || "\n    " || N1.trad }
+X -> * id { X.trad := id.valex || " = None  # pointer" }
+X -> * id = W { X.trad := id.valex || " = " || W.trad || "  # pointer" }
+X -> * id [ nint ] { X.trad := id.valex || " = [None] * " || nint.valex || "  # pointer array" }
+X -> id { X.trad := id.valex || " = None" }
+X -> id [ nint ] { X.trad := id.valex || " = [None] * " || nint.valex }
+X -> id = W { X.trad := id.valex || " = " || W.trad }
+X -> id [ nint ] = { G } { X.trad := id.valex || " = [" || G.trad || "]" }
+K -> case nint : C K { K.trad := "if switch_var == " || nint.valex || ":\n" || C.trad || K1.trad }
+K -> case nint : C break ; K { K.trad := "if switch_var == " || nint.valex || ":\n" || C.trad || "    break\n" || K1.trad }
+K -> case LiteralCadena : C K { K.trad := "if switch_var == " || LiteralCadena.valex || ":\n" || C.trad || K1.trad }
+K -> case LiteralCadena : C break ; K { K.trad := "if switch_var == " || LiteralCadena.valex || ":\n" || C.trad || "    break\n" || K1.trad }
+K -> case Literal : C K { K.trad := "if switch_var == " || Literal.valex || ":\n" || C.trad || K1.trad }
+K -> case Literal : C break ; K { K.trad := "if switch_var == " || Literal.valex || ":\n" || C.trad || "    break\n" || K1.trad }
+K -> default : C K { K.trad := "else:\n" || C.trad || K1.trad }
+K -> default : C break ; K { K.trad := "else:\n" || C.trad || "    break\n" || K1.trad }
+K -> ε { K.trad := "" }
+G -> Π Γ { G.trad := Π.trad || Γ.trad }
+Π -> W { Π.trad := W.trad }
+Π -> nint { Π.trad := nint.valex }
+Π -> nfloat { Π.trad := nfloat.valex }
+Γ -> , Π Γ { Γ.trad := ", " || Π.trad || Γ1.trad }
+Γ -> ε { Γ.trad := "" }
+J -> id = W { J.trad := id.valex || " = " || W.trad }
+J -> T id = W { J.trad := id.valex || " = " || W.trad }
+J -> ε { J.trad := "" }
+H -> Λ { H.trad := Λ.trad }
+Λ -> Φ OR Λ { Λ.trad := Φ.trad || " or " || Λ1.trad }
+Λ -> Φ { Λ.trad := Φ.trad }
+Φ -> Ψ && Φ { Φ.trad := Ψ.trad || " and " || Φ1.trad }
+Φ -> Ψ { Φ.trad := Ψ.trad }
+Ψ -> ! Ψ { Ψ.trad := "not " || Ψ1.trad }
+Ψ -> Θ { Ψ.trad := Θ.trad }
+Θ -> ( Λ ) { Θ.trad := "(" || Λ.trad || ")" }
+Θ -> W O W { Θ.trad := W1.trad || " " || O.trad || " " || W2.trad }
+Θ -> id { Θ.trad := id.valex }
+Θ -> true { Θ.trad := "True" }
+Θ -> false { Θ.trad := "False" }
+R -> id ++ { R.trad := id.valex || " += 1" }
+R -> ++ id { R.trad := id.valex || " += 1" }
+R -> id -- { R.trad := id.valex || " -= 1" }
+R -> -- id { R.trad := id.valex || " -= 1" }
+R -> id = W { R.trad := id.valex || " = " || W.trad }
+R -> id O W { R.trad := id.valex || " " || O.trad || " " || W.trad }
+O -> += { O.trad := "+=" }
+O -> -= { O.trad := "-=" }
+O -> *= { O.trad := "*=" }
+O -> /= { O.trad := "/=" }
+O -> %= { O.trad := "%=" }
+O -> = { O.trad := "=" }
+O -> == { O.trad := "==" }
+O -> != { O.trad := "!=" }
+O -> >= { O.trad := ">=" }
+O -> <= { O.trad := "<=" }
+O -> > { O.trad := ">" }
+O -> < { O.trad := "<" }
+Z -> W { Z.trad := W.trad }
+Z -> true { Z.trad := "True" }
+Z -> false { Z.trad := "False" }
+Z -> ε { Z.trad := "" }
+W -> W + Δ { W.trad := W1.trad || " + " || Δ.trad }
+W -> W - Δ { W.trad := W1.trad || " - " || Δ.trad }
+W -> Δ { W.trad := Δ.trad }
+W -> id ( E ) { W.trad := id.valex || "(" || E.trad || ")" }
+W -> id ( ) { Σ.trad := id.valex || "()" }
+Δ -> Δ * Σ { Δ.trad := Δ1.trad || " * " || Σ.trad }
+Δ -> Δ / Σ { Δ.trad := Δ1.trad || " / " || Σ.trad }
+Δ -> Δ % Σ { Δ.trad := Δ1.trad || " % " || Σ.trad }
+Δ -> Σ { Δ.trad := Σ.trad }
+Σ -> ( W ) { Σ.trad := "(" || W.trad || ")" }
+Σ -> id { Σ.trad := id.valex }
+Σ -> nint { Σ.trad := nint.valex }
+Σ -> nfloat { Σ.trad := nfloat.valex }
+Σ -> true { Σ.trad := "True" }
+Σ -> false { Σ.trad := "False" }
+Σ -> LiteralCadena { Σ.trad := LiteralCadena.valex }
+Σ -> id ( E ) { Σ.trad := id.valex || "(" || E.trad || ")" }
+Σ -> id ( ) { Σ.trad := id.valex || "()" }

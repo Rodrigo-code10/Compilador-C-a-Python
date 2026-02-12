@@ -1,0 +1,7 @@
+S -> T V ;
+V -> id V' 
+V' -> [ nint ] V'
+V' -> EPSILON
+T -> int
+T -> char
+T -> float

@@ -1,0 +1,149 @@
+P -> L Y M F
+L -> # include < id . id > L
+L -> ε
+Y -> static T N Y
+Y -> extern T N Y
+Y -> extern T N = W ; Y
+Y -> const T N = W ; Y
+Y -> volatile T N = W ; Y
+Y -> struct id { C } ; Y
+Y -> ε
+F -> T id ( T N ) { C } F
+F -> ε
+M -> int main ( V ) { C }
+V -> void
+V -> ε
+C -> I C
+C -> ε
+T -> U S int
+T -> U E int
+T -> int
+T -> float
+T -> double
+T -> char
+T -> U char
+T -> E double
+S -> short
+S -> ε
+E -> long
+E -> ε
+U -> signed
+U -> unsigned
+U -> ε
+I -> T N
+I -> id = W ;
+I -> id ++ ;                             
+I -> ++ id ;                                   
+I -> id -- ;                                   
+I -> -- id ;
+I -> id A W ;
+I -> signed char id = LiteralCadena ;
+I -> unsigned char id = LiteralCadena ;
+I -> T id [ nint ] = { G } ;
+I -> if ( H ) { C } Q
+I -> switch ( id ) { K }
+I -> for ( J ; H ; R ) { C }
+I -> for ( J ; H ; R ) C
+I -> while ( H ) { C }
+I -> do { C } while ( H ) ;
+I -> struct id { C } ;
+I -> struct id id ; id . id = W ;
+I -> union id { C } ;
+I -> enum id { N } ;
+I -> typedef T N
+I -> T id * = ( T * ) malloc ( sizeof ( T ) * W ) ;
+I -> register T N
+I -> auto T N
+I -> return Z ;
+I -> default : C
+I -> break ;
+I -> continue ;
+I -> goto id ;
+I -> D
+N -> X Ñ
+X -> id
+X -> id [ nint ]
+X -> id = W
+X -> id [ nint ] = { G }
+X -> id *
+X -> * id
+X -> id * [ nint ]
+X -> * id [ nint ]
+X -> , & id X
+X -> ε
+Ñ -> , X Ñ
+Ñ -> , T X Ñ
+Ñ -> ;
+Ñ-> ε
+J -> id = W
+J -> T id = W
+J -> ε
+H -> Λ
+Λ -> Λ || Φ
+Λ -> Φ
+Φ -> Φ && Ψ
+Φ -> Ψ
+Ψ -> ! Ψ
+Ψ -> Θ
+Θ -> ( Λ )
+Θ -> W O W
+Θ -> id
+Θ -> nint
+Θ -> nfloat
+Q -> ;
+Q -> else { C }
+Q -> else { C } ;
+R -> ++ id
+R -> id ++
+R -> id ++ ;
+R -> -- id
+R -> id --
+R -> id A W
+R -> id = W
+A -> +=
+A -> -=
+A -> *=
+A -> /=
+A -> %=
+A -> ^=
+A -> |=
+A -> &=
+A -> =
+Z -> W
+Z -> true
+Z -> false
+Z -> ε
+D -> printf ( LiteralCadena ) ;
+D -> printf ( LiteralCadena , id ) ;
+D -> printf ( LiteralCadena , W ) ;
+D -> scanf ( LiteralCadena , ρ ) ;
+ρ -> & id X
+O -> ==
+O -> !=
+O -> >=
+O -> <=
+O -> >
+O -> <
+W -> W + Δ
+W -> W - Δ
+W -> Δ
+Δ -> Δ * Σ
+Δ -> Δ / Σ
+Δ -> Δ % Σ
+Δ -> Σ
+Σ -> ( W )
+Σ -> id
+Σ -> nint
+Σ -> nfloat
+Σ -> true
+Σ -> false
+Σ -> LiteralCadena
+K -> case nint : C K
+K -> default : C K
+K -> ε
+G -> Π Γ
+Π -> id
+Π -> nint
+Π -> nfloat
+Γ -> , Π Γ
+Γ -> ε

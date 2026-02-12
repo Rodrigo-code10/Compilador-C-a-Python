@@ -1,0 +1,1 @@
+int arreglo[0];

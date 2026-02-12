@@ -1,0 +1,6 @@
+D -> D D { D.codigo = D1.codigo + D2.codigo }
+D -> T L ; { D.codigo = declarar(T.tipo, L.ids) }
+T -> int { T.tipo = int }
+T -> float { T.tipo = float }
+L -> L , id { L.ids = L1.ids + [id.lexema] }
+L -> id { L.ids = [id.lexema] }

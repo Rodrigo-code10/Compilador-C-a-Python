@@ -1,0 +1,13 @@
+1         include             
+2         stdio               
+3         h                   
+4         sumar               
+5         a                   
+6         b                   
+7         restar              
+8         multiplicar         
+9         dividir             
+10        opcion              
+11        num1                
+12        num2                
+13        resultado           
